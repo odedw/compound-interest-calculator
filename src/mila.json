@@ -185,6 +185,11 @@
 			"date": "11/16/2026",
 			"amount": -10,
 			"description": "book fair"
+		},
+		{
+			"date": "11/29/2026",
+			"amount": -5,
+			"description": "squishy at buccees"
 		}
 	]
 }
