@@ -17,6 +17,15 @@ function dayNumber(date: Date): number {
   );
 }
 
+// First weekly interest day strictly after `date`.
+export function nextInterestDate(date: Date): Date {
+  const start = dayNumber(RATE_CUTOVER);
+  const day = Math.max(dayNumber(date), start);
+  const next = new Date(RATE_CUTOVER);
+  next.setDate(next.getDate() + (day - start) + (7 - ((day - start) % 7)));
+  return next;
+}
+
 // Original algorithm, kept exactly so pre-cutover balances don't change.
 function legacyBalance(deposits: Deposit[], endDate: Date): number {
   const compound = (sum: number, from: Date, to: Date) => {

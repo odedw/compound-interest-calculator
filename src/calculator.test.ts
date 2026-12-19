@@ -1,4 +1,4 @@
-import Calculator, { RATE_CUTOVER, WEEKLY_RATE } from "./calculator";
+import Calculator, { RATE_CUTOVER, WEEKLY_RATE, nextInterestDate } from "./calculator";
 import Deposit from "./types/Deposit";
 import cateData from "./cate.json";
 import milaData from "./mila.json";
@@ -43,5 +43,13 @@ describe("Calculator", () => {
   it("ignores deposits after the viewed date", () => {
     const deposits = [...load(milaData), new Deposit(addDays(RATE_CUTOVER, 30).toISOString(), 50)];
     expect(calculator.calculateBalance(RATE_CUTOVER, deposits).toFixed(2)).toBe("41.02");
+  });
+});
+
+describe("nextInterestDate", () => {
+  it("returns the next 7-day mark after the cutover", () => {
+    expect(nextInterestDate(RATE_CUTOVER).toDateString()).toBe(addDays(RATE_CUTOVER, 7).toDateString());
+    expect(nextInterestDate(addDays(RATE_CUTOVER, 3)).toDateString()).toBe(addDays(RATE_CUTOVER, 7).toDateString());
+    expect(nextInterestDate(addDays(RATE_CUTOVER, 7)).toDateString()).toBe(addDays(RATE_CUTOVER, 14).toDateString());
   });
 });
