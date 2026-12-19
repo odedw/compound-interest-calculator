@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
 import styled from "styled-components";
-import Calculator from "./calculator";
+import Calculator, { WEEKLY_RATE } from "./calculator";
 import Deposit from "./types/Deposit";
 import cateData from "./cate.json";
 import milaData from "./mila.json";
@@ -93,7 +93,6 @@ function App() {
     new Date(new Date().toDateString())
   );
 
-  const [dailyRate] = useState(cateData.dailyRate);
   const [deposits, setDeposits] = useState(
     (name === "Cate" ? cateData : milaData).deposits.map(
       (d: any) => new Deposit(d.date, d.amount)
@@ -117,7 +116,7 @@ function App() {
     );
   }, [name]);
   const balance = calculator
-    .calculateBalance(currentDate, deposits, dailyRate)
+    .calculateBalance(currentDate, deposits)
     .toFixed(2);
   console.log(balance);
   return (
@@ -167,7 +166,7 @@ function App() {
         )}
         <CurrentBalanceContainer>${balance}</CurrentBalanceContainer>
       </CurrentStatusContainer>
-      <InterestRate>{`Weekly Interest Rate: ${dailyRate}%`}</InterestRate>
+      <InterestRate>{`Weekly Interest Rate: ${WEEKLY_RATE * 100}%`}</InterestRate>
       <DepositsContainer>
         <DepositHeader>Deposits</DepositHeader>
         {deposits.map((d, i) => (

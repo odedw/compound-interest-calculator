@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/compound-interest-calculator/static/css/main.3c56f9e0.css",
-    "main.js": "/compound-interest-calculator/static/js/main.c496d318.js",
+    "main.js": "/compound-interest-calculator/static/js/main.35e9720a.js",
     "index.html": "/compound-interest-calculator/index.html",
     "main.3c56f9e0.css.map": "/compound-interest-calculator/static/css/main.3c56f9e0.css.map",
-    "main.c496d318.js.map": "/compound-interest-calculator/static/js/main.c496d318.js.map"
+    "main.35e9720a.js.map": "/compound-interest-calculator/static/js/main.35e9720a.js.map"
   },
   "entrypoints": [
     "static/css/main.3c56f9e0.css",
-    "static/js/main.c496d318.js"
+    "static/js/main.35e9720a.js"
   ]
 }
