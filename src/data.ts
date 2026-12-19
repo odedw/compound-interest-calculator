@@ -1,19 +1,13 @@
 import Deposit from "./types/Deposit";
-import cateData from "./cate.json";
-import milaData from "./mila.json";
 
 export const KIDS = ["Cate", "Mila"] as const;
 export type Kid = typeof KIDS[number];
 
-// "Publish to web" CSV links, one per tab. Until set, the bundled JSON is used.
+// "Publish to web" CSV links for the "Kids Savings" Google Sheet, one per tab.
+const SHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQghdmf1snlRZehrBNfbOB0pzmAISRRRWyvCpnRl6ZcPrjbjk0tQ8PqF3U5ppary9BqFg380lM36o2/pub";
 const SHEET_CSV_URLS: Record<Kid, string> = {
-  Cate: "",
-  Mila: "",
-};
-
-const JSON_DATA: Record<Kid, { deposits: { date: string; amount: number; description?: string }[] }> = {
-  Cate: cateData,
-  Mila: milaData,
+  Cate: `${SHEET}?gid=0&single=true&output=csv`,
+  Mila: `${SHEET}?gid=94479875&single=true&output=csv`,
 };
 
 export function parseCsv(text: string): string[][] {
@@ -73,11 +67,7 @@ export function depositsFromCsv(text: string): Deposit[] {
 }
 
 export async function loadDeposits(kid: Kid): Promise<Deposit[]> {
-  const url = SHEET_CSV_URLS[kid];
-  if (!url) {
-    return JSON_DATA[kid].deposits.map((d) => new Deposit(d.date, d.amount, d.description));
-  }
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(SHEET_CSV_URLS[kid], { cache: "no-store" });
   if (!res.ok) throw new Error(`Couldn't load ${kid}'s sheet (${res.status})`);
   return depositsFromCsv(await res.text());
 }
